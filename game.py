@@ -4,7 +4,7 @@ from tile import Tile
 from engine import *
 
 myWorld = World(30,30)
-myWorld.create("🟩")
+myWorld.open(file="map.txt",wall="🧱",floor="🟩", drawable="🔮")
 
 player = Entity("👤",myWorld)
 player.spawn(0,0)
