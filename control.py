@@ -31,4 +31,7 @@ class Control:
 			sys.exit()
 			
 		elif self.input == "":
-			self.lastButton()
+			if self.lastButton == None:
+				pass
+			else:
+				self.lastButton()
