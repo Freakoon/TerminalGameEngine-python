@@ -3,6 +3,7 @@ class Tile:
 		self.info = {}
 		self.colide = False
 		self.type = ""
+		self.event = False
 		
 		self.texture = texture
 		

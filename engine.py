@@ -2,6 +2,7 @@ import os
 import datetime
 from action import Action
 from tile import Tile
+from tile import Tile
 from world import World
 
 class Entity:
@@ -9,8 +10,10 @@ class Entity:
         self.hp = 3
         self.entityCharater = character
         
+        self.system = "DisplayMessage"
         self.action = action
         self.entityAct = f"({self.entityCharater}) entity"
+        self.func = lambda: print("Hello from event func.")
         
         self.map = w.map
         self.tile = None
@@ -25,11 +28,9 @@ class Entity:
         #حرکت ایگرد انتیتی و پاک کردن از مسیر قبل 
         try:
             self.oldX = self.x
-            
-            time = datetime.datetime.now()
+            targetTile = self.map[self.y][self.x+x]
             
            #برسی اینکه تایل بعدی جامد هست یا خیر
-            targetTile = self.map[self.y][self.x+x]
             if targetTile.colide == True:
             	self.stopX()
             	self.map[self.y][self.x] = self.entityCharater
@@ -47,9 +48,15 @@ class Entity:
                 self.stopX()
                 self.action.save(f"{self.entityAct} colided to left mapX.")
             self.map[self.y][self.x] = self.entityCharater
+            
+            #اجرای اونت در صورت برخورد
+            if targetTile.event == True:
+            	self.event(self.func)()
+            	self.action.save(f"{self.entityAct} a event started.")
+            	#return 0
             	
         #برسی‌ برخورد از راست
-        except IndexError:
+        except (IndexError,AttributeError):
             self.stopX()
             self.map[self.y][self.x] = self.entityCharater
             self.action.save(f"{self.entityAct} colided to right mapX.")
@@ -78,8 +85,14 @@ class Entity:
                 self.stopY()
                 self.action.save(f"{self.entityAct} collided to up map.")
             self.map[self.y][self.x] = self.entityCharater
+            
+            #اجرای اونت در صورت برخورد
+            if targetTile.event == True:
+            	self.event(self.func)()
+            	self.action.save(f"{self.entityAct} a event started.")
+            	#return 0
         #برسی برخورد از پایین
-        except IndexError:
+        except (IndexError,AttributeError):
             self.stopY()
             self.map[self.y][self.x] = self.entityCharater
             self.action.save(f"{self.entityAct} colided to down map.")
@@ -101,11 +114,14 @@ class Entity:
         self.tile = self.map[self.y][self.x]
         self.map[self.y][self.x] = self.entityCharater
         self.action.save(f"{self.entityAct} spawned in ({self.x},{self.y})")
+        
+    def event(self,func):
+    	return func
 
     def clock(self):
         pass
 
-    def info(self):
-        print(f"entityHp: {self.hp}")
-        print(f"entityX: {self.x+1}")
-        print(f"entityY: {self.y+1}")
+    def info(self,*inf):
+        print(self.system)
+        for p in inf:
+        	print(p)

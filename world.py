@@ -18,7 +18,7 @@ class World:
                 tile_world = Tile(x, y, tileEmoji)
                 self.map[y].append(tile_world)
 
-    def open(self, file, wall, floor, drawable):
+    def open(self, file, wall, floor, drawable,coin):
         x = 0  
         y = 0  
         m = ""  
@@ -54,10 +54,15 @@ class World:
                     t = Tile(xxx, yyy, floor)  
                     t.type = "floor"
                     self.map[yyy][xxx] = t  
-                else:  
+                elif char == "⬛":  
                     t = Tile(xxx, yyy, drawable)
                     t.type = "drawable" 
-                    self.map[yyy][xxx] = t  
+                    self.map[yyy][xxx] = t
+                else:
+                	t = Tile(xxx,yyy,coin)
+                	t.type = "coin"
+                	t.event = True
+                	self.map[yyy][xxx] = t
                 xxx += 1  
             yyy += 1  
 
