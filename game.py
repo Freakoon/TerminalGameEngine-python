@@ -3,24 +3,26 @@ from control import Control
 from tile import Tile
 from engine import *
 from action import Action
+import sys
 
 myWorld = World(30,30)
-myWorld.open(file="map.txt",wall="🧱",floor="🟩", drawable="💀️",coin="🕳️")
+myWorld.open(file="map.txt",wall="🧱",floor="🟩", drawable="🪨️",coin="🚪️")
 
 act = Action("game.log")
 
 player = Entity("👤",myWorld,act)
-player.spawn(1,1)
+player.spawn(3,0)
 control = Control(entity=player)
+
+myWorld.map[3][5].id = "exit"
 
 act.clear()
 
-time = 1
 def trap():
-	global time
-	player.hp -= 1
-	player.system = f"You falled in trap {time} time"
-	time += 1
+	if player.tile.id == "exit":
+		sys.exit()
+	else:
+		player.system = "Door"
 
 player.func = trap
 
