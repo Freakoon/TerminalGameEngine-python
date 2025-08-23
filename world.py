@@ -48,12 +48,15 @@ class World:
                 if char == "🟥":  
                     t = Tile(xxx, yyy, wall)  
                     t.colide = True  
+                    t.type = "wall"
                     self.map[yyy][xxx] = t  
                 elif char == "🟩":  
                     t = Tile(xxx, yyy, floor)  
+                    t.type = "floor"
                     self.map[yyy][xxx] = t  
                 else:  
-                    t = Tile(xxx, yyy, drawable)  
+                    t = Tile(xxx, yyy, drawable)
+                    t.type = "drawable" 
                     self.map[yyy][xxx] = t  
                 xxx += 1  
             yyy += 1  
