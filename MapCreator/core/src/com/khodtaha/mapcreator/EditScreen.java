@@ -19,16 +19,22 @@ public class EditScreen implements Screen
 	
 	Preferences pref;
 	
-	final int tileSize = 24;
+	final int tileSize = 32;
 	
 	Grid map;
+	Tile tile;
 	int mapX;
 	int mapY;
 	
-	boolean is_move = true;
+	int TileX;
+	int TileY;
+	
+	boolean is_move = false;
 	
 	Button back;
 	Button move;
+
+	Cursor editorCursor;
 	
 	public EditScreen(MyGdxGame g)
 	{
@@ -44,8 +50,12 @@ public class EditScreen implements Screen
 		shape.setProjectionMatrix(camera.combined);
 		Gdx.gl.glClearColor(0,0,0,1);
 		Gdx.gl.glClear(Gdx.gl.GL_COLOR_BUFFER_BIT);
+		camera.getPoint();
 		uiCamera.getPoint();
 		cursor.update();
+		editorCursor.update();
+		
+		//Ui Events
 		
 		if(is_move)
 		{
@@ -65,7 +75,13 @@ public class EditScreen implements Screen
 		}
 		else if(move.checkClick(cursor))
 		{
-			if(is_move)
+		try
+		{
+			Thread.sleep(200);
+		}
+		catch(InterruptedException e)
+		{}
+		if(is_move)
 			{
 				is_move = false;
 				move.text = "on";
@@ -77,9 +93,28 @@ public class EditScreen implements Screen
 			}
 		}
 		
+		//editor events
+		
+		if(editorCursor.is_hold)
+		{
+			TileX = (int)(editorCursor.x / tileSize);
+			TileY = (int)(editorCursor.y / tileSize);
+			try {
+				tile = map.search(TileX,TileY);
+			}
+			catch(IndexOutOfBoundsException e)
+			{
+				
+			}
+		}
+		
 		shape.begin(ShapeRenderer.ShapeType.Line);
 		map.render(tileSize);
 		shape.end();
+		
+		//shape.begin(ShapeRenderer.ShapeType.Filled);
+		//map.render(tileSize);
+		//shape.end();
 		
 		batch.begin();
 		font.draw(batch, cursor.x + ":" + cursor.y,350,200);
@@ -101,6 +136,7 @@ public class EditScreen implements Screen
 		camera = new PhoneCamera(800,400);
 		uiCamera = new PhoneCamera(800,400);
 		cursor = new Cursor(uiCamera);
+		editorCursor = new Cursor(camera);
 		
 		pref = Gdx.app.getPreferences("DataMap");
 		

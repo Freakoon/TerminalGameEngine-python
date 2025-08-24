@@ -2,21 +2,26 @@ package com.khodtaha.mapcreator;
 import com.badlogic.gdx.graphics.glutils.*;
 import com.badlogic.gdx.graphics.*;
 import java.io.*;
+import com.badlogic.gdx.math.*;
 
 public class Tile
 {
+	public int tileSize;
 	public float x;
 	public float y;
 	public boolean is_hollow = false;
+	public String color;
+	
+	public Rectangle collider;
 	
 	private Color colorObject;
-	public String color;
 	private ShapeRenderer shape;
 	
-	public Tile(ShapeRenderer shape,String name)
+	public Tile(ShapeRenderer shape,String name,int tileSize)
 	{
 		this.shape = shape;
 		this.color = name;
+		this.tileSize = tileSize;
 	}
 	
 	private Color color(String n)
@@ -38,6 +43,11 @@ public class Tile
 			return colorObject.YELLOW;
 		}
 		return colorObject.WHITE;
+	}
+	
+	public void createCollider()
+	{
+		collider = new Rectangle(x,y,tileSize,tileSize);
 	}
 	
 	public void render(int tileSize)

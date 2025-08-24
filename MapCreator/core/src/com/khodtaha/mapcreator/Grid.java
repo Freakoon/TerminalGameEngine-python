@@ -23,9 +23,10 @@ public class Grid
 		{
 			for (int x = 0;x<width;x++)
 			{
-				Tile t = new Tile(shape,"");
+				Tile t = new Tile(shape,"",tileSize);
 				t.y = y * tileSize;
 				t.x = x * tileSize;
+				t.createCollider();
 				tile[y][x] = t;
 			}
 		}
@@ -41,6 +42,11 @@ public class Grid
 				t.render(tileSize);
 			}
 		}
+	}
+	
+	public Tile search(int x , int y)
+	{
+		return tile[y][x];
 	}
 	
 	public Tile[][] grid()

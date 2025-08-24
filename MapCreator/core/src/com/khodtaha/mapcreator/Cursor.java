@@ -42,6 +42,7 @@ public class Cursor
 			}
 			
 		} else {
+			collider.setPosition(5000,5000);
 			is_hold = false;
 			right = false;
 			left = false;
