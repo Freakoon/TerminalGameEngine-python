@@ -12,24 +12,20 @@ public class MainScreen implements Screen
 	final int height = 400;
 	
 	PhoneCamera camera;
+	Cursor cursor;
 	
 	BitmapFont font;
 	SpriteBatch batch;
 	ShapeRenderer shape;
 	
-	boolean is_hold = false;
-	float pointX = 0;
-	float pointY = 0;
-	Rectangle point;
-	
-	Rectangle add;
-	Rectangle del;
-	Rectangle create;
-	
 	Preferences perf;
 	
 	int mapX;
 	int mapY;
+	
+	Button add;
+	Button del;
+	Button create;
 	
 	MyGdxGame game;
 	public MainScreen(MyGdxGame g)
@@ -46,22 +42,11 @@ public class MainScreen implements Screen
 		Gdx.gl.glClearColor(0,0,0,1);
 		Gdx.gl.glClear(Gdx.gl.GL_COLOR_BUFFER_BIT);
 		camera.getPoint();
+		cursor.update();
 		
-		if (Gdx.input.isTouched())
+		if (cursor.is_hold)
 		{
-			pointX = camera.vector.x;
-			pointY = camera.vector.y;
-			is_hold = true;
-			
-		} else {
-			is_hold = false;
-		}
-		
-		if (is_hold)
-		{
-			point.setPosition(pointX,pointY);
-			
-			if (point.overlaps(add))
+			if (cursor.collider.overlaps(add.collider))
 			{
 				try
 				{
@@ -75,12 +60,17 @@ public class MainScreen implements Screen
 				}
 			}
 			
-			else if (point.overlaps(del))
+			else if (cursor.collider.overlaps(del.collider))
 			{
 				try
 				{
 					mapX --;
 					mapY --;
+					if(mapX <= 0 || mapY <= 0)
+					{
+						mapX = 0;
+						mapY = 0;
+					}
 					Thread.sleep(200);
 				}
 				catch(InterruptedException e)
@@ -89,7 +79,7 @@ public class MainScreen implements Screen
 				}
 			}
 			
-			else if (point.overlaps(create))
+			else if (cursor.collider.overlaps(create.collider))
 			{
 				perf.putInteger("x",mapX);
 				perf.putInteger("y",mapY);
@@ -99,12 +89,12 @@ public class MainScreen implements Screen
 		}
 		
 		batch.begin();
-		font.draw(batch,pointX + " , " + pointY,350,50);
-		font.draw(batch,"Add",65,350);
-		font.draw(batch,"Del",680,350);
+		//font.draw(batch,cursor.x + " , " + cursor.y,350,50);
 		font.draw(batch,"Width:" + mapX,50,185);
 		font.draw(batch,"Height:" + mapY,670,185);
-		font.draw(batch,"Create",370,226);
+		add.update(batch);
+		del.update(batch);
+		create.update(batch);
 		batch.end();
 	}
 
@@ -117,20 +107,24 @@ public class MainScreen implements Screen
 	@Override
 	public void show()
 	{
-		//تبدیل صفحه نمایش به مختصات ثابت 800 در 400
 		camera = new PhoneCamera(800,400);
+		cursor = new Cursor(camera);
 		
 		shape = new ShapeRenderer();
 		batch = new SpriteBatch();
 		
-		point = new Rectangle(0,0,5,5);
-		
-		add = new Rectangle(48,320,50,50);
-		del = new Rectangle(678,320,50,50);
-		create = new Rectangle(370,226,50,50);
-		
 		font = new BitmapFont();
 		font.setScale(2);
+		
+		add = new Button(font,50);
+		del = new Button(font,50);
+		create = new Button(font,50);
+		
+		add.create(65,350,"add");
+		del.create(680,350,"del");
+		create.create(370,220,"create");
+		
+		perf = Gdx.app.getPreferences("DataMap");
 	}
 
 	@Override
