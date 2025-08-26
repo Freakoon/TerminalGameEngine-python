@@ -17,6 +17,8 @@ public class Button
 	
 	public Rectangle collider;
 	
+	public String type;
+	
 	public String text;
 	
 	public Button(ShapeRenderer shape,int tileSize)

@@ -31,10 +31,21 @@ public class EditScreen implements Screen
 	
 	boolean is_move = false;
 	
+	boolean red = false;
+	boolean green = false;
+	boolean black = false;
+	boolean yellow = false;
+	boolean white = false;
+	
+	DrawTile draw;
+	
 	Button back;
+	Button copy;
 	Button move;
 
 	Cursor editorCursor;
+	
+	ColorButtons colorButton;
 	
 	public EditScreen(MyGdxGame g)
 	{
@@ -47,7 +58,6 @@ public class EditScreen implements Screen
 		camera.update();
 		uiCamera.update();
 		batch.setProjectionMatrix(uiCamera.combined);
-		shape.setProjectionMatrix(camera.combined);
 		Gdx.gl.glClearColor(0,0,0,1);
 		Gdx.gl.glClear(Gdx.gl.GL_COLOR_BUFFER_BIT);
 		camera.getPoint();
@@ -92,6 +102,42 @@ public class EditScreen implements Screen
 				move.text = "off";
 			}
 		}
+		else if(colorButton.buttons[0].checkClick(cursor))
+		{
+			red = true;
+			green = false;
+			black = false;
+			yellow = false;
+			//white = false;
+		}
+		else if(colorButton.buttons[1].checkClick(cursor))
+		{
+			green = true;
+			red = false;
+			black = false;
+			yellow = false;
+			//white = false;
+		}
+		else if(colorButton.buttons[2].checkClick(cursor))
+		{
+			black = true;
+			red = false;
+			green = false;
+			yellow = false;
+			//white = false;
+		}
+		else if(colorButton.buttons[3].checkClick(cursor))
+		{
+			yellow = true;
+			black = false;
+			red = false;
+			green = false;
+			//white = false;
+		}
+		else if(copy.checkClick(cursor))
+		{
+			Gdx.app.getClipboard().setContents(createEmojiText());
+		}
 		
 		//editor events
 		
@@ -101,6 +147,8 @@ public class EditScreen implements Screen
 			TileY = (int)(editorCursor.y / tileSize);
 			try {
 				tile = map.search(TileX,TileY);
+				draw.setColorBoolean(red,green,black,yellow,white);
+				draw.draw(tile);
 			}
 			catch(IndexOutOfBoundsException e)
 			{
@@ -108,17 +156,20 @@ public class EditScreen implements Screen
 			}
 		}
 		
-		shape.begin(ShapeRenderer.ShapeType.Line);
+		shape.setProjectionMatrix(camera.combined);
+		shape.begin(ShapeRenderer.ShapeType.Filled);
 		map.render(tileSize);
 		shape.end();
 		
-		//shape.begin(ShapeRenderer.ShapeType.Filled);
-		//map.render(tileSize);
-		//shape.end();
+		shape.setProjectionMatrix(uiCamera.combined);
+		shape.begin(ShapeRenderer.ShapeType.Filled);
+		colorButton.render();
+		shape.end();
 		
 		batch.begin();
-		font.draw(batch, cursor.x + ":" + cursor.y,350,200);
+		//font.draw(batch,cursor.x + "," + cursor.y,350,200);
 		back.update(batch);
+		copy.update(batch);
 		move.update(batch);
 		batch.end();
 	}
@@ -133,7 +184,7 @@ public class EditScreen implements Screen
 	@Override
 	public void show()
 	{
-		camera = new PhoneCamera(800,400);
+		camera = new PhoneCamera(1000,600);
 		uiCamera = new PhoneCamera(800,400);
 		cursor = new Cursor(uiCamera);
 		editorCursor = new Cursor(camera);
@@ -152,11 +203,38 @@ public class EditScreen implements Screen
 		font = new BitmapFont();
 		font.scale(2);
 		
+		draw = new DrawTile();
+		
+		colorButton = new ColorButtons(40,110);
+		colorButton.create(64,shape);
+		
 		back = new Button(font,50);
 		back.create(660,40,"back");
 		
+		copy = new Button(font,50);
+		copy.create(660,200,"copy");
+		
 		move = new Button(font,50);
-		move.create(660,360,"off");
+		move.create(660,360,"on");
+	}
+	
+	public String createEmojiText()
+	{
+		String text = "";
+		for(int y = 0;y<map.height;y++)
+		{
+			for(int x = 0;x<map.width;x++)
+			{
+				Tile t = map.search(x,y);
+				if (x==map.height)
+				{
+					text = text + "\n";
+					break;
+				}
+				text = text + t.emoji;
+			}
+		}
+		return text;
 	}
 
 	@Override

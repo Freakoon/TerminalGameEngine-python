@@ -4,8 +4,8 @@ import com.badlogic.gdx.graphics.glutils.*;
 public class Grid
 {
 	private Tile[][] tile;
-	private int width;
-	private int height;
+	public int width;
+	public int height;
 	private ShapeRenderer shape;
 	
 	public Grid(int width,int height,ShapeRenderer shape)

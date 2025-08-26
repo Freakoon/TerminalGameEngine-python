@@ -17,6 +17,8 @@ public class Tile
 	private Color colorObject;
 	private ShapeRenderer shape;
 	
+	public String emoji;
+	
 	public Tile(ShapeRenderer shape,String name,int tileSize)
 	{
 		this.shape = shape;
@@ -28,20 +30,25 @@ public class Tile
 	{
 		if (n.equals("black"))
 		{
+			emoji = "⬛";
 			return colorObject.BLACK;
 		}
 		else if(n.equals("red"))
 		{
+			emoji = "🟥";
 			return colorObject.RED;
 		}
 		else if(n.equals("green"))
 		{
+			emoji = "🟩";
 			return colorObject.GREEN;
 		}
 		else if(n.equals("yellow"))
 		{
+			emoji = "🟨";
 			return colorObject.YELLOW;
 		}
+		emoji = "🟥";
 		return colorObject.WHITE;
 	}
 	
