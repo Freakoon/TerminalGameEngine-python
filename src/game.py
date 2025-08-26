@@ -1,6 +1,5 @@
 from world import World
 from control import Control
-from tile import Tile
 from engine import *
 from action import Action
 import sys

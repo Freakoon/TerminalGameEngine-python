@@ -2,8 +2,8 @@ from engine import Entity
 from world import World
 
 class Zombie(Entity):
-	def __init__(self,player:Entity,world:World):
-		super().__init__("🧟",world)
+	def __init__(self,player:Entity,world:World,action):
+		super().__init__("🧟",world,action)
 		self.x = 16
 		self.y = 16
 		self.player = player
