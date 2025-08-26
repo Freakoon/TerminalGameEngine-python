@@ -11,20 +11,10 @@ myWorld.open(file="map.txt",wall="🧱",floor="🟩", drawable="🪨️",coin="�
 act = Action("game.log")
 
 player = Entity("👤",myWorld,act)
-player.spawn(3,0)
+player.spawn(8,1)
 control = Control(entity=player)
 
-myWorld.map[3][5].id = "exit"
-
 act.clear()
-
-def trap():
-	if player.tile.id == "exit":
-		sys.exit()
-	else:
-		player.system = "Door"
-
-player.func = trap
 
 while True:
 	myWorld.render()
@@ -32,7 +22,3 @@ while True:
 	i = input("Player: ")
 	control.input = i
 	control.render()
-	if player.hp == 0:
-		os.system("clear")
-		print("GameOver")
-		break

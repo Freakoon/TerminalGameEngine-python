@@ -137,6 +137,7 @@ public class EditScreen implements Screen
 		else if(copy.checkClick(cursor))
 		{
 			Gdx.app.getClipboard().setContents(createEmojiText());
+			copy.text = "Copyed";
 		}
 		
 		//editor events
@@ -226,14 +227,15 @@ public class EditScreen implements Screen
 			for(int x = 0;x<map.width;x++)
 			{
 				Tile t = map.search(x,y);
-				if (x==map.height)
+				text += t.emoji;
+				System.out.println(map.width);
+				if (x+1==map.width)
 				{
-					text = text + "\n";
-					break;
+					text += "\n";
 				}
-				text = text + t.emoji;
 			}
 		}
+		//Gdx.app.log("createEmojiText()",text);
 		return text;
 	}
 
